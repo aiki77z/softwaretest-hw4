@@ -142,7 +142,7 @@ DEF RIGHT_PASSAGE_WALL Solid {
   name "right passage wall"
   boundingObject USE PASSAGE_BOX
 }
-DEF RED_TARGET Pose {
+DEF RED_TARGET Solid {
   translation 1.05 -0.65 0.125
   children [
     Shape {
@@ -156,6 +156,8 @@ DEF RED_TARGET Pose {
       }
     }
   ]
+  name "red target obstacle"
+  boundingObject USE TARGET_BOX
 }
 DEF BLUE_TARGET Pose {
   translation -1.05 0.95 0.125
