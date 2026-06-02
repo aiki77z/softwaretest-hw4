@@ -11,7 +11,7 @@ CALIBRATION_STEPS = 45
 OBSTACLE_DELTA = 120
 LOG_INTERVAL_STEPS = 30
 WAYPOINT_REACHED_DISTANCE = 0.16
-GOAL_REACHED_DISTANCE = 0.20
+GOAL_REACHED_DISTANCE = 0.08
 WAYPOINTS = [
     (-0.25, -1.05),
     (0.85, -1.05),
@@ -222,7 +222,10 @@ def main():
                 desired_heading = target_heading_degrees(position, target)
                 heading_error = normalize_angle_degrees(desired_heading - heading)
                 turn = max(min(heading_error / 80.0, 0.45), -0.45)
-                forward = 0.36 if abs(heading_error) < 65 else 0.12
+                if waypoint_index == len(WAYPOINTS) - 1:
+                    forward = 0.20 if abs(heading_error) < 65 else 0.08
+                else:
+                    forward = 0.36 if abs(heading_error) < 65 else 0.12
                 set_wheel_speeds(
                     motors,
                     (forward - turn) * MAX_SPEED,
