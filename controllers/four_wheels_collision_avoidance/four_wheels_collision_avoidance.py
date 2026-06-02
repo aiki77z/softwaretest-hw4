@@ -12,10 +12,10 @@ OBSTACLE_DELTA = 120
 LOG_INTERVAL_STEPS = 30
 WAYPOINT_REACHED_DISTANCE = 0.16
 WAYPOINTS = [
-    (-0.55, -1.05),
-    (0.75, -1.05),
-    (1.10, -0.65),
-    (1.10, 0.35),
+    (-0.25, -1.05),
+    (0.85, -1.05),
+    (1.15, -0.45),
+    (1.15, 0.75),
     (1.05, 1.05),
 ]
 
@@ -60,7 +60,7 @@ def normalize_angle_degrees(angle):
 def target_heading_degrees(position, waypoint):
     dx = waypoint[0] - position[0]
     dy = waypoint[1] - position[1]
-    return (math.atan2(dx, dy) * 180.0 / math.pi + 360.0) % 360.0
+    return (math.atan2(dy, dx) * 180.0 / math.pi + 360.0) % 360.0
 
 
 def distance_to_waypoint(position, waypoint):
@@ -172,7 +172,7 @@ def main():
                     target = WAYPOINTS[waypoint_index]
 
                 # Escape from upper/left wall loops before local avoidance takes over.
-                near_upper_left = position[1] > 0.95 and position[0] < 0.60
+                near_upper_left = position[1] > 0.85 and position[0] < -0.75
                 if near_upper_left and boundary_escape_steps == 0:
                     boundary_escape_phase = 1
                     boundary_escape_steps = 45
