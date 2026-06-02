@@ -1,0 +1,193 @@
+import csv
+from pathlib import Path
+
+from controller import Robot
+
+
+TIME_STEP = 16
+MAX_SPEED = 6.28
+CALIBRATION_STEPS = 45
+OBSTACLE_DELTA = 120
+LOG_INTERVAL_STEPS = 30
+
+
+def get_device(robot, name):
+    device = robot.getDevice(name)
+    if device is None:
+        raise RuntimeError(f"Device not found: {name}")
+    return device
+
+
+def get_optional_device(robot, name):
+    device = robot.getDevice(name)
+    if device is None:
+        print(f'INFO: optional device "{name}" was not found; related data will be NA.')
+    return device
+
+
+def set_wheel_speeds(motors, left_speed, right_speed):
+    # wheel1/wheel3 are on one side, wheel2/wheel4 are on the other side.
+    motors["wheel1"].setVelocity(left_speed)
+    motors["wheel3"].setVelocity(left_speed)
+    motors["wheel2"].setVelocity(right_speed)
+    motors["wheel4"].setVelocity(right_speed)
+
+
+def get_heading_degrees(compass):
+    if compass is None:
+        return None
+    values = compass.getValues()
+    if values[0] == 0 and values[1] == 0:
+        return 0.0
+    # Webots compass returns a vector pointing to north in robot coordinates.
+    import math
+
+    heading = math.atan2(values[0], values[1])
+    return (heading * 180.0 / math.pi + 360.0) % 360.0
+
+
+def detects_obstacle(value, baseline):
+    if baseline is None:
+        return False
+    if baseline >= 500:
+        return value < baseline - OBSTACLE_DELTA
+    return value > baseline + OBSTACLE_DELTA
+
+
+def create_log_writer():
+    project_root = Path(__file__).resolve().parents[2]
+    log_dir = project_root / "test_data"
+    log_dir.mkdir(exist_ok=True)
+    log_file = (log_dir / "runtime_log.csv").open("w", newline="", encoding="utf-8")
+    writer = csv.writer(log_file)
+    writer.writerow(
+        [
+            "step",
+            "time_s",
+            "ds_left",
+            "ds_right",
+            "gps_x",
+            "gps_y",
+            "heading_deg",
+            "state",
+        ]
+    )
+    return log_file, writer
+
+
+def main():
+    robot = Robot()
+
+    motors = {
+        "wheel1": get_device(robot, "wheel1"),
+        "wheel2": get_device(robot, "wheel2"),
+        "wheel3": get_device(robot, "wheel3"),
+        "wheel4": get_device(robot, "wheel4"),
+    }
+    for motor in motors.values():
+        motor.setPosition(float("inf"))
+        motor.setVelocity(0.0)
+
+    ds_left = get_device(robot, "ds_left")
+    ds_right = get_device(robot, "ds_right")
+    ds_left.enable(TIME_STEP)
+    ds_right.enable(TIME_STEP)
+
+    gps = get_optional_device(robot, "gps")
+    compass = get_optional_device(robot, "compass")
+    camera = get_optional_device(robot, "camera")
+    if gps is not None:
+        gps.enable(TIME_STEP)
+    if compass is not None:
+        compass.enable(TIME_STEP)
+    if camera is not None:
+        camera.enable(TIME_STEP)
+
+    log_file, log_writer = create_log_writer()
+
+    step_count = 0
+    recovery_steps = 0
+    turn_steps = 0
+    left_samples = []
+    right_samples = []
+    left_baseline = None
+    right_baseline = None
+
+    while robot.step(TIME_STEP) != -1:
+        left_value = ds_left.getValue()
+        right_value = ds_right.getValue()
+
+        if step_count < CALIBRATION_STEPS:
+            set_wheel_speeds(motors, 0.0, 0.0)
+            left_samples.append(left_value)
+            right_samples.append(right_value)
+            state = "calibrating_sensors"
+            obstacle_left = False
+            obstacle_right = False
+        else:
+            if left_baseline is None or right_baseline is None:
+                left_baseline = sum(left_samples) / len(left_samples)
+                right_baseline = sum(right_samples) / len(right_samples)
+                print(
+                    "INFO: distance sensor baseline calibrated: "
+                    f"left={left_baseline:.2f}, right={right_baseline:.2f}"
+                )
+            obstacle_left = detects_obstacle(left_value, left_baseline)
+            obstacle_right = detects_obstacle(right_value, right_baseline)
+
+            state = "forward"
+
+            if recovery_steps > 0:
+                set_wheel_speeds(motors, -0.35 * MAX_SPEED, -0.35 * MAX_SPEED)
+                recovery_steps -= 1
+                state = "backward_recovery"
+            elif turn_steps > 0:
+                set_wheel_speeds(motors, -0.3 * MAX_SPEED, 0.3 * MAX_SPEED)
+                turn_steps -= 1
+                state = "turn_recovery"
+            elif obstacle_left and obstacle_right:
+                recovery_steps = 18
+                turn_steps = 28
+                set_wheel_speeds(motors, -0.35 * MAX_SPEED, -0.35 * MAX_SPEED)
+                state = "both_obstacles"
+            elif obstacle_left:
+                set_wheel_speeds(motors, 0.45 * MAX_SPEED, -0.15 * MAX_SPEED)
+                state = "avoid_left"
+            elif obstacle_right:
+                set_wheel_speeds(motors, -0.15 * MAX_SPEED, 0.45 * MAX_SPEED)
+                state = "avoid_right"
+            else:
+                set_wheel_speeds(motors, 0.42 * MAX_SPEED, 0.42 * MAX_SPEED)
+                state = "forward"
+
+        position = gps.getValues() if gps is not None else None
+        heading = get_heading_degrees(compass)
+        x_text = f"{position[0]:.3f}" if position is not None else "NA"
+        y_text = f"{position[1]:.3f}" if position is not None else "NA"
+        heading_text = f"{heading:.1f}" if heading is not None else "NA"
+
+        if step_count % 60 == 0:
+            print(
+                f"step={step_count}, ds_left={left_value:.2f}, "
+                f"ds_right={right_value:.2f}, x={x_text}, "
+                f"y={y_text}, heading={heading_text}, state={state}"
+            )
+        if step_count % LOG_INTERVAL_STEPS == 0:
+            log_writer.writerow(
+                [
+                    step_count,
+                    f"{robot.getTime():.3f}",
+                    f"{left_value:.2f}",
+                    f"{right_value:.2f}",
+                    f"{position[0]:.4f}" if position is not None else "NA",
+                    f"{position[1]:.4f}" if position is not None else "NA",
+                    f"{heading:.2f}" if heading is not None else "NA",
+                    state,
+                ]
+            )
+            log_file.flush()
+        step_count += 1
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,372 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/Floor.proto"
+
+WorldInfo {
+  title "HW4 Wheel Robot Test Scene"
+  basicTimeStep 16
+}
+Viewpoint {
+  orientation 0.48621479527848693 -0.5630569724590568 -0.6682529600514614 4.374333408895247
+  position -0.13723707613204006 -1.740757360062024 5.632140405537095
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+Floor {
+  size 3 3
+}
+DEF WALL_SHAPE Shape {
+  appearance PBRAppearance {
+    baseColor 0.12549 0.368627 0.729412
+    roughness 1
+    metalness 0
+  }
+  geometry Box {
+    size 0.04 3 0.1
+  }
+}
+DEF WALL_RIGHT Solid {
+  translation 1.5 0 0.05
+  children [
+    USE WALL_SHAPE
+  ]
+  name "right wall"
+  boundingObject USE WALL_SHAPE
+}
+DEF WALL_LEFT Solid {
+  translation -1.5 0 0.05
+  children [
+    USE WALL_SHAPE
+  ]
+  name "left wall"
+  boundingObject USE WALL_SHAPE
+}
+DEF WALL_BOTTOM Solid {
+  translation 0 -1.5 0.05
+  rotation 0 0 1 1.5708
+  children [
+    USE WALL_SHAPE
+  ]
+  name "bottom wall"
+  boundingObject USE WALL_SHAPE
+}
+DEF WALL_TOP Solid {
+  translation 0 1.5 0.05
+  rotation 0 0 1 1.5708
+  children [
+    USE WALL_SHAPE
+  ]
+  name "top wall"
+  boundingObject USE WALL_SHAPE
+}
+DEF START_MARK Transform {
+  translation -1.05 -1.05 0.001
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.1 0.55 0.2
+        roughness 1
+        metalness 0
+      }
+      geometry DEF MARKER_BOX Box {
+        size 0.28 0.28 0.002
+      }
+    }
+  ]
+}
+DEF GOAL_MARK Transform {
+  translation 1.05 1.05 0.001
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.95 0.85 0.1
+        roughness 1
+        metalness 0
+      }
+      geometry USE MARKER_BOX
+    }
+  ]
+}
+DEF CENTER_OBSTACLE Solid {
+  translation 0.25 0.05 0.075
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.85 0.1 0.1
+        roughness 0.7
+        metalness 0
+      }
+      geometry DEF CENTER_OBSTACLE_BOX Box {
+        size 0.22 0.55 0.15
+      }
+    }
+  ]
+  name "center obstacle"
+  boundingObject USE CENTER_OBSTACLE_BOX
+}
+DEF LEFT_PASSAGE_WALL Solid {
+  translation -0.55 0.55 0.075
+  rotation 0 0 1 0.35
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.42 0.42 0.42
+        roughness 0.8
+        metalness 0
+      }
+      geometry DEF PASSAGE_BOX Box {
+        size 0.12 0.8 0.15
+      }
+    }
+  ]
+  name "left passage wall"
+  boundingObject USE PASSAGE_BOX
+}
+DEF RIGHT_PASSAGE_WALL Solid {
+  translation -0.15 0.85 0.075
+  rotation 0 0 1 0.35
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.42 0.42 0.42
+        roughness 0.8
+        metalness 0
+      }
+      geometry USE PASSAGE_BOX
+    }
+  ]
+  name "right passage wall"
+  boundingObject USE PASSAGE_BOX
+}
+DEF RED_TARGET Solid {
+  translation 1.05 -0.65 0.125
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 1 0 0
+        roughness 0.5
+        metalness 0
+      }
+      geometry DEF TARGET_BOX Box {
+        size 0.18 0.18 0.25
+      }
+    }
+  ]
+  name "red target"
+  boundingObject USE TARGET_BOX
+}
+DEF BLUE_TARGET Solid {
+  translation -1.05 0.95 0.125
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.05 0.25 1
+        roughness 0.5
+        metalness 0
+      }
+      geometry USE TARGET_BOX
+    }
+  ]
+  name "blue target"
+  boundingObject USE TARGET_BOX
+}
+Robot {
+  translation -1.05 -1.05 0.0398605
+  rotation 0 0 1 0.785398
+  children [
+    DEF BODY Shape {
+      appearance PBRAppearance {
+        baseColor 0.917647 0.145098 0.145098
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 0.2 0.1 0.05
+      }
+    }
+    DEF WHEEL1 HingeJoint {
+      jointParameters HingeJointParameters {
+        position 0
+        axis 0 1 0
+        anchor 0.05 0.06 0
+      }
+      device [
+        RotationalMotor {
+          name "wheel1"
+        }
+      ]
+      endPoint Solid {
+        translation 0.05 0.06 0
+        rotation 1 0 0 1.5708
+        children [
+          DEF WHEEL Shape {
+            appearance PBRAppearance {
+              baseColor 0.305882 0.898039 0.25098
+              roughness 1
+              metalness 0
+            }
+            geometry Cylinder {
+              height 0.02
+              radius 0.04
+              subdivision 24
+            }
+          }
+        ]
+        boundingObject USE WHEEL
+        physics Physics {
+        }
+      }
+    }
+    DEF WHEEL2 HingeJoint {
+      jointParameters HingeJointParameters {
+        position 0
+        axis 0 1 0
+        anchor 0.05 -0.06 0
+      }
+      device [
+        RotationalMotor {
+          name "wheel2"
+        }
+      ]
+      endPoint Solid {
+        translation 0.05 -0.06 0
+        rotation 1 0 0 1.5708
+        children [
+          USE WHEEL
+        ]
+        name "wheel solid 2"
+        boundingObject USE WHEEL
+        physics Physics {
+        }
+      }
+    }
+    DEF WHEEL3 HingeJoint {
+      jointParameters HingeJointParameters {
+        position 0
+        axis 0 1 0
+        anchor -0.05 0.06 0
+      }
+      device [
+        RotationalMotor {
+          name "wheel3"
+        }
+      ]
+      endPoint Solid {
+        translation -0.05 0.06 0
+        rotation 1 0 0 1.5708
+        children [
+          USE WHEEL
+        ]
+        name "wheel solid 3"
+        boundingObject USE WHEEL
+        physics Physics {
+        }
+      }
+    }
+    DEF WHEEL4 HingeJoint {
+      jointParameters HingeJointParameters {
+        position 0
+        axis 0 1 0
+        anchor -0.05 -0.06 0
+      }
+      device [
+        RotationalMotor {
+          name "wheel4"
+        }
+      ]
+      endPoint Solid {
+        translation -0.05 -0.06 0
+        rotation 1 0 0 1.5708
+        children [
+          USE WHEEL
+        ]
+        name "wheel solid 4"
+        boundingObject USE WHEEL
+        physics Physics {
+        }
+      }
+    }
+    DEF DS_RIGHT DistanceSensor {
+      translation 0.13 -0.035 0.025
+      rotation 0 0 1 -0.3
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.184314 0.596078 0.847059
+            roughness 1
+            metalness 0
+          }
+          geometry Box {
+            size 0.01 0.01 0.01
+          }
+        }
+      ]
+      name "ds_right"
+      lookupTable [
+        0 1000 0
+        0.15 800 0
+        0.45 0 0
+      ]
+    }
+    DEF DS_LEFT DistanceSensor {
+      translation 0.13 0.035 0.025
+      rotation 0 0 1 0.3
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.184314 0.596078 0.847059
+            roughness 1
+            metalness 0
+          }
+          geometry Box {
+            size 0.01 0.01 0.01
+          }
+        }
+      ]
+      name "ds_left"
+      lookupTable [
+        0 1000 0
+        0.15 800 0
+        0.45 0 0
+      ]
+    }
+    GPS {
+      translation 0 0 0.05
+      name "gps"
+    }
+    Compass {
+      translation 0 0 0.05
+      name "compass"
+    }
+    Camera {
+      translation 0.11 0 0.04
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.05 0.05 0.05
+            roughness 1
+            metalness 0
+          }
+          geometry Box {
+            size 0.025 0.04 0.02
+          }
+        }
+      ]
+      name "camera"
+      fieldOfView 1.2
+      width 128
+      height 96
+    }
+  ]
+  name "hw4_wb_robot"
+  boundingObject USE BODY
+  physics Physics {
+    density -1
+    mass 1
+  }
+  controller "four_wheels_collision_avoidance"
+}

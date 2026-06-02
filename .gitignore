@@ -1,0 +1,18 @@
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Webots generated runtime/log artifacts
+*.wbproj
+*.wbo
+worlds/.*.jpg
+
+# Generated test logs. Keep curated result tables separately when needed.
+test_data/*.csv
+!test_data/.gitkeep
+
+# Common editor and OS files
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
