@@ -76,6 +76,36 @@ def detects_obstacle(value, baseline):
     return value > baseline + OBSTACLE_DELTA
 
 
+def get_camera_detection(camera):
+    if camera is None:
+        return "NA", 0, 0
+
+    image = camera.getImage()
+    if image is None:
+        return "none", 0, 0
+
+    width = camera.getWidth()
+    height = camera.getHeight()
+    red_pixels = 0
+    blue_pixels = 0
+
+    for y in range(0, height, 4):
+        for x in range(0, width, 4):
+            red = camera.imageGetRed(image, width, x, y)
+            green = camera.imageGetGreen(image, width, x, y)
+            blue = camera.imageGetBlue(image, width, x, y)
+            if red > 120 and red > green * 1.5 and red > blue * 1.5:
+                red_pixels += 1
+            elif blue > 120 and blue > red * 1.5 and blue > green * 1.5:
+                blue_pixels += 1
+
+    if red_pixels >= 8 and red_pixels > blue_pixels:
+        return "red", red_pixels, blue_pixels
+    if blue_pixels >= 8 and blue_pixels > red_pixels:
+        return "blue", red_pixels, blue_pixels
+    return "none", red_pixels, blue_pixels
+
+
 def create_log_writer():
     project_root = Path(__file__).resolve().parents[2]
     log_dir = project_root / "test_data"
@@ -94,6 +124,9 @@ def create_log_writer():
             "waypoint_index",
             "target_x",
             "target_y",
+            "camera_target",
+            "camera_red_pixels",
+            "camera_blue_pixels",
             "state",
         ]
     )
@@ -147,6 +180,7 @@ def main():
         right_value = ds_right.getValue()
         position = gps.getValues() if gps is not None else None
         heading = get_heading_degrees(compass)
+        camera_target, camera_red_pixels, camera_blue_pixels = get_camera_detection(camera)
 
         if step_count < CALIBRATION_STEPS:
             set_wheel_speeds(motors, 0.0, 0.0)
@@ -246,7 +280,7 @@ def main():
                 f"step={step_count}, ds_left={left_value:.2f}, "
                 f"ds_right={right_value:.2f}, x={x_text}, "
                 f"y={y_text}, heading={heading_text}, "
-                f"wp={waypoint_index}, state={state}"
+                f"wp={waypoint_index}, camera={camera_target}, state={state}"
             )
         if step_count % LOG_INTERVAL_STEPS == 0:
             log_writer.writerow(
@@ -261,6 +295,9 @@ def main():
                     waypoint_index,
                     f"{current_target[0]:.2f}",
                     f"{current_target[1]:.2f}",
+                    camera_target,
+                    camera_red_pixels,
+                    camera_blue_pixels,
                     state,
                 ]
             )
