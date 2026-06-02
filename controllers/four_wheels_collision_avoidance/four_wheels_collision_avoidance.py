@@ -11,6 +11,7 @@ CALIBRATION_STEPS = 45
 OBSTACLE_DELTA = 120
 LOG_INTERVAL_STEPS = 30
 WAYPOINT_REACHED_DISTANCE = 0.16
+GOAL_REACHED_DISTANCE = 0.20
 WAYPOINTS = [
     (-0.25, -1.05),
     (0.85, -1.05),
@@ -139,6 +140,7 @@ def main():
     waypoint_index = 0
     boundary_escape_phase = 0
     boundary_escape_steps = 0
+    goal_reached = False
 
     while robot.step(TIME_STEP) != -1:
         left_value = ds_left.getValue()
@@ -167,17 +169,23 @@ def main():
             state = "forward"
             target = WAYPOINTS[min(waypoint_index, len(WAYPOINTS) - 1)]
             if position is not None:
-                if distance_to_waypoint(position, target) < WAYPOINT_REACHED_DISTANCE:
+                target_distance = distance_to_waypoint(position, target)
+                if waypoint_index == len(WAYPOINTS) - 1 and target_distance < GOAL_REACHED_DISTANCE:
+                    goal_reached = True
+                elif target_distance < WAYPOINT_REACHED_DISTANCE:
                     waypoint_index = min(waypoint_index + 1, len(WAYPOINTS) - 1)
                     target = WAYPOINTS[waypoint_index]
 
                 # Escape from upper/left wall loops before local avoidance takes over.
                 near_upper_left = position[1] > 0.85 and position[0] < -0.75
-                if near_upper_left and boundary_escape_steps == 0:
+                if near_upper_left and boundary_escape_steps == 0 and not goal_reached:
                     boundary_escape_phase = 1
                     boundary_escape_steps = 45
 
-            if boundary_escape_steps > 0:
+            if goal_reached:
+                set_wheel_speeds(motors, 0.0, 0.0)
+                state = "goal_reached"
+            elif boundary_escape_steps > 0:
                 if boundary_escape_phase == 1:
                     set_wheel_speeds(motors, -0.42 * MAX_SPEED, -0.42 * MAX_SPEED)
                     if boundary_escape_steps == 1:
