@@ -137,7 +137,8 @@ def main():
     left_baseline = None
     right_baseline = None
     waypoint_index = 0
-    forced_escape_steps = 0
+    boundary_escape_phase = 0
+    boundary_escape_steps = 0
 
     while robot.step(TIME_STEP) != -1:
         left_value = ds_left.getValue()
@@ -170,13 +171,25 @@ def main():
                     waypoint_index = min(waypoint_index + 1, len(WAYPOINTS) - 1)
                     target = WAYPOINTS[waypoint_index]
 
-                # Escape from upper-wall loops before local avoidance takes over.
-                if position[1] > 0.95 and position[0] < 0.60 and forced_escape_steps == 0:
-                    forced_escape_steps = 70
+                # Escape from upper/left wall loops before local avoidance takes over.
+                near_upper_left = position[1] > 0.95 and position[0] < 0.60
+                if near_upper_left and boundary_escape_steps == 0:
+                    boundary_escape_phase = 1
+                    boundary_escape_steps = 45
 
-            if forced_escape_steps > 0:
-                set_wheel_speeds(motors, 0.25 * MAX_SPEED, 0.48 * MAX_SPEED)
-                forced_escape_steps -= 1
+            if boundary_escape_steps > 0:
+                if boundary_escape_phase == 1:
+                    set_wheel_speeds(motors, -0.42 * MAX_SPEED, -0.42 * MAX_SPEED)
+                    if boundary_escape_steps == 1:
+                        boundary_escape_phase = 2
+                        boundary_escape_steps = 55
+                    else:
+                        boundary_escape_steps -= 1
+                else:
+                    set_wheel_speeds(motors, 0.42 * MAX_SPEED, -0.42 * MAX_SPEED)
+                    boundary_escape_steps -= 1
+                    if boundary_escape_steps == 0:
+                        boundary_escape_phase = 0
                 state = "boundary_escape"
             elif recovery_steps > 0:
                 set_wheel_speeds(motors, -0.35 * MAX_SPEED, -0.35 * MAX_SPEED)
