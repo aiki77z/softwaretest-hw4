@@ -1,4 +1,5 @@
 import csv
+import math
 from pathlib import Path
 
 from controller import Robot
@@ -9,6 +10,14 @@ MAX_SPEED = 6.28
 CALIBRATION_STEPS = 45
 OBSTACLE_DELTA = 120
 LOG_INTERVAL_STEPS = 30
+WAYPOINT_REACHED_DISTANCE = 0.16
+WAYPOINTS = [
+    (-0.55, -1.05),
+    (0.75, -1.05),
+    (1.10, -0.65),
+    (1.10, 0.35),
+    (1.05, 1.05),
+]
 
 
 def get_device(robot, name):
@@ -40,10 +49,22 @@ def get_heading_degrees(compass):
     if values[0] == 0 and values[1] == 0:
         return 0.0
     # Webots compass returns a vector pointing to north in robot coordinates.
-    import math
-
     heading = math.atan2(values[0], values[1])
     return (heading * 180.0 / math.pi + 360.0) % 360.0
+
+
+def normalize_angle_degrees(angle):
+    return (angle + 180.0) % 360.0 - 180.0
+
+
+def target_heading_degrees(position, waypoint):
+    dx = waypoint[0] - position[0]
+    dy = waypoint[1] - position[1]
+    return (math.atan2(dx, dy) * 180.0 / math.pi + 360.0) % 360.0
+
+
+def distance_to_waypoint(position, waypoint):
+    return math.hypot(waypoint[0] - position[0], waypoint[1] - position[1])
 
 
 def detects_obstacle(value, baseline):
@@ -69,6 +90,9 @@ def create_log_writer():
             "gps_x",
             "gps_y",
             "heading_deg",
+            "waypoint_index",
+            "target_x",
+            "target_y",
             "state",
         ]
     )
@@ -112,10 +136,14 @@ def main():
     right_samples = []
     left_baseline = None
     right_baseline = None
+    waypoint_index = 0
+    forced_escape_steps = 0
 
     while robot.step(TIME_STEP) != -1:
         left_value = ds_left.getValue()
         right_value = ds_right.getValue()
+        position = gps.getValues() if gps is not None else None
+        heading = get_heading_degrees(compass)
 
         if step_count < CALIBRATION_STEPS:
             set_wheel_speeds(motors, 0.0, 0.0)
@@ -136,8 +164,21 @@ def main():
             obstacle_right = detects_obstacle(right_value, right_baseline)
 
             state = "forward"
+            target = WAYPOINTS[min(waypoint_index, len(WAYPOINTS) - 1)]
+            if position is not None:
+                if distance_to_waypoint(position, target) < WAYPOINT_REACHED_DISTANCE:
+                    waypoint_index = min(waypoint_index + 1, len(WAYPOINTS) - 1)
+                    target = WAYPOINTS[waypoint_index]
 
-            if recovery_steps > 0:
+                # Escape from upper-wall loops before local avoidance takes over.
+                if position[1] > 0.95 and position[0] < 0.60 and forced_escape_steps == 0:
+                    forced_escape_steps = 70
+
+            if forced_escape_steps > 0:
+                set_wheel_speeds(motors, 0.25 * MAX_SPEED, 0.48 * MAX_SPEED)
+                forced_escape_steps -= 1
+                state = "boundary_escape"
+            elif recovery_steps > 0:
                 set_wheel_speeds(motors, -0.35 * MAX_SPEED, -0.35 * MAX_SPEED)
                 recovery_steps -= 1
                 state = "backward_recovery"
@@ -156,12 +197,22 @@ def main():
             elif obstacle_right:
                 set_wheel_speeds(motors, -0.15 * MAX_SPEED, 0.45 * MAX_SPEED)
                 state = "avoid_right"
+            elif position is not None and heading is not None:
+                desired_heading = target_heading_degrees(position, target)
+                heading_error = normalize_angle_degrees(desired_heading - heading)
+                turn = max(min(heading_error / 80.0, 0.45), -0.45)
+                forward = 0.36 if abs(heading_error) < 65 else 0.12
+                set_wheel_speeds(
+                    motors,
+                    (forward - turn) * MAX_SPEED,
+                    (forward + turn) * MAX_SPEED,
+                )
+                state = f"goto_wp_{waypoint_index}"
             else:
                 set_wheel_speeds(motors, 0.42 * MAX_SPEED, 0.42 * MAX_SPEED)
                 state = "forward"
 
-        position = gps.getValues() if gps is not None else None
-        heading = get_heading_degrees(compass)
+        current_target = WAYPOINTS[min(waypoint_index, len(WAYPOINTS) - 1)]
         x_text = f"{position[0]:.3f}" if position is not None else "NA"
         y_text = f"{position[1]:.3f}" if position is not None else "NA"
         heading_text = f"{heading:.1f}" if heading is not None else "NA"
@@ -170,7 +221,8 @@ def main():
             print(
                 f"step={step_count}, ds_left={left_value:.2f}, "
                 f"ds_right={right_value:.2f}, x={x_text}, "
-                f"y={y_text}, heading={heading_text}, state={state}"
+                f"y={y_text}, heading={heading_text}, "
+                f"wp={waypoint_index}, state={state}"
             )
         if step_count % LOG_INTERVAL_STEPS == 0:
             log_writer.writerow(
@@ -182,6 +234,9 @@ def main():
                     f"{position[0]:.4f}" if position is not None else "NA",
                     f"{position[1]:.4f}" if position is not None else "NA",
                     f"{heading:.2f}" if heading is not None else "NA",
+                    waypoint_index,
+                    f"{current_target[0]:.2f}",
+                    f"{current_target[1]:.2f}",
                     state,
                 ]
             )
