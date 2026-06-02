@@ -9,8 +9,8 @@ WorldInfo {
   basicTimeStep 16
 }
 Viewpoint {
-  orientation 0.48621479527848693 -0.5630569724590568 -0.6682529600514614 4.374333408895247
-  position -0.13723707613204006 -1.740757360062024 5.632140405537095
+  orientation 0.42318727986273574 -0.39994737047792306 -0.8129911604748072 4.355212718489048
+  position 0.5077817376302337 -2.932914220953137 4.309609490446707
 }
 TexturedBackground {
 }
@@ -63,7 +63,7 @@ DEF WALL_TOP Solid {
   name "top wall"
   boundingObject USE WALL_SHAPE
 }
-DEF START_MARK Transform {
+DEF START_MARK Pose {
   translation -1.05 -1.05 0.001
   children [
     Shape {
@@ -78,7 +78,7 @@ DEF START_MARK Transform {
     }
   ]
 }
-DEF GOAL_MARK Transform {
+DEF GOAL_MARK Pose {
   translation 1.05 1.05 0.001
   children [
     Shape {
@@ -142,7 +142,7 @@ DEF RIGHT_PASSAGE_WALL Solid {
   name "right passage wall"
   boundingObject USE PASSAGE_BOX
 }
-DEF RED_TARGET Solid {
+DEF RED_TARGET Pose {
   translation 1.05 -0.65 0.125
   children [
     Shape {
@@ -156,10 +156,8 @@ DEF RED_TARGET Solid {
       }
     }
   ]
-  name "red target"
-  boundingObject USE TARGET_BOX
 }
-DEF BLUE_TARGET Solid {
+DEF BLUE_TARGET Pose {
   translation -1.05 0.95 0.125
   children [
     Shape {
@@ -171,8 +169,6 @@ DEF BLUE_TARGET Solid {
       geometry USE TARGET_BOX
     }
   ]
-  name "blue target"
-  boundingObject USE TARGET_BOX
 }
 Robot {
   translation -1.05 -1.05 0.0398605
