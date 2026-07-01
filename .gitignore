@@ -11,6 +11,22 @@ worlds/.*.jpg
 test_data/*.csv
 !test_data/.gitkeep
 
+# Homework documents and packaged submission artifacts
+docs/
+handin/
+*.pdf
+*.zip
+
+# Non-essential screenshots and extended experiment outputs
+screenshots/
+humanoid/
+
+# Helper/analysis scripts that are not needed to run the Webots scene
+scripts/
+
+# Local upload staging repository
+github_upload/
+
 # Common editor and OS files
 .vscode/
 .idea/
