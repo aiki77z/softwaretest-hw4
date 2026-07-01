@@ -1,0 +1,553 @@
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
+find: ‘/root/.ros/coredumps/’: No such file or directory
+[HumanoidInterface] Loading task file: "/root/kuavo_ws/src/humanoid-control/humanoid_controllers/config/kuavo_v42/mpc/task.info"
+[HumanoidInterface] Loading Pinocchio model from: "/root/kuavo_ws/src/kuavo_assets/models/biped_s42/urdf/biped_s42.urdf"
+[HumanoidInterface] Loading target command settings from: "/root/kuavo_ws/src/humanoid-control/humanoid_controllers/config/kuavo_v42/command/reference.info"
+Loading Model Settings from file: /root/kuavo_ws/src/humanoid-control/humanoid_controllers/config/kuavo_v42/mpc/task.info
+[ModelSettings]:Cppad Model folder: /var/ocs2/kuavo_v42/md5_3f2e3f24/0/20dof
+[ModelSettings::loadModelSettings] Warning: jointNames size is not equal to mpcArmsDof + mpcLegsDof + mpcWaistDof, scaling with mpcArmsDof
+cppad building start in this node. please wait some minutes...
+>>>>>>>>>>>>>>>>>>>> Creating new instance of HumanoidInterfaceDrake <<<<<<<<<<
+Created JSONConfigReader
+Will try to load config from: /root/kuavo_ws/src/kuavo_assets/config/kuavo_v42/kuavo.json
+>>>>>>>>>>>>>>>>>>>> Creating new instance of HumanoidInterfaceDrake <<<<<<<<<<
+Created JSONConfigReader
+Will try to load config from: /root/kuavo_ws/src/kuavo_assets/config/kuavo_v42/kuavo.json
+Loaded config file
+[31mKey not found: useVrArmKpKd[0m
+[31mKey not found: vr_joint_kp[0m
+[31mKey not found: vr_joint_kd[0m
+[31mKey not found: vr_ruiwo_kp[0m
+[31mKey not found: vr_ruiwo_kd[0m
+Loaded kuavo settings
+Loaded config file
+[31mKey not found: useVrArmKpKd[0m
+[31mKey not found: vr_joint_kp[0m
+[31mKey not found: vr_joint_kd[0m
+[31mKey not found: vr_ruiwo_kp[0m
+[31mKey not found: vr_ruiwo_kd[0m
+Loaded kuavo settings
+foot width: 0.173
+squat joint state solve successfull!!! 
+squat state is     0.999657  9.72572e-08    0.0261775  2.39959e-08   -0.0116768 -0.000181116     0.627074    0.0282058   0.00147758     -1.06099      1.88089    -0.872243   -0.0282437   -0.0254937  -0.00133626     -1.06174      1.88179    -0.872397    0.0255295
+squat_z should be bigger than 0.673
+foot width: 0.173
+foot width: 0.173
+q_initial_: 
+0.999657, 3.04809e-07, 0.0261768, 3.66248e-07, 0.000409764, -0.000171895, 0.832264, 0.0200081, 0.00104652, -0.43402, 0.805799, -0.424128, -0.0200362, -0.0181149, -0.000949434, -0.434264, 0.806728, -0.424815, 0.0181387, 
+>>>>>>>>>>>>>>>>>>>> HumanoidInterfaceDrake INFO <<<<<<<<<<<<<<<<<<<<<<<<<
+Robot version: RobotVersion(42)
+Real: 1
+Time step: 0.002
+Total mass: 55
+Total mass (with arm): 55
+>>>>>>>>>>>>>>>>>>>> HumanoidInterfaceDrake INFO <<<<<<<<<<<<<<<<<<<<<<<<<
+squat joint state solve successfull!!! 
+squat state is     0.999657  9.72572e-08    0.0261775  2.39959e-08   -0.0116768 -0.000181116     0.627074    0.0282058   0.00147758     -1.06099      1.88089    -0.872243   -0.0282437   -0.0254937  -0.00133626     -1.06174      1.88179    -0.872397    0.0255295
+squat_z should be bigger than 0.673
+foot width: 0.173
+q_initial_: 
+0.999657, 3.04809e-07, 0.0261768, 3.66248e-07, 0.000409764, -0.000171895, 0.832264, 0.0200081, 0.00104652, -0.43402, 0.805799, -0.424128, -0.0200362, -0.0181149, -0.000949434, -0.434264, 0.806728, -0.424815, 0.0181387, 
+>>>>>>>>>>>>>>>>>>>> HumanoidInterfaceDrake INFO <<<<<<<<<<<<<<<<<<<<<<<<<
+Robot version: RobotVersion(42)
+Real: 1
+Time step: 0.002
+Total mass: 55
+Total mass (with arm): 55
+>>>>>>>>>>>>>>>>>>>> HumanoidInterfaceDrake INFO <<<<<<<<<<<<<<<<<<<<<<<<<
+[0m[ INFO ][2026-06-11-15:08:20][/humanoid_hand_control]: The TargetTrajectories is publishing on humanoid_mpc_target topic.[0m
+[0m[ INFO ][2026-06-11-15:08:20][/humanoid_hand_control]: The TargetTrajectories is publishing on humanoid_mpc_target topic.[0m
+gaitFile:/root/kuavo_ws/src/humanoid-control/humanoid_controllers/config/kuavo_v42/command/gait.info
+loading gait: stance
+ #### 'stance.switchingTimes': {0.5, }
+ #### 'stance.modeSequence': {SS, }
+loading gait: trot
+ #### 'trot.switchingTimes': {0.16, 0.35, 0.16, 0.35, }
+ #### 'trot.modeSequence': {SS, SF, SS, FS, }
+loading gait: jump
+ #### 'jump.switchingTimes': {0.2, 0.3, }
+ #### 'jump.modeSequence': {SS, FF, }
+loading gait: sl
+ #### 'sl.switchingTimes': {0.4, }
+ #### 'sl.modeSequence': {SF, }
+loading gait: walk
+ #### 'walk.switchingTimes': {0.05, 0.07, 0.35, 0.04, 0.05, 0.07, 0.35, 0.04, }
+ #### 'walk.modeSequence': {SS, ST, SF, SH, SS, TS, FS, HS, }
+loading gait: walk2
+ #### 'walk2.switchingTimes': {0.1, 0.15, 0.3, 0.15, 0.1, 0.15, 0.3, 0.15, }
+ #### 'walk2.modeSequence': {SS, ST, SF, SH, SS, TS, FS, HS, }
+loading gait: trot2
+ #### 'trot2.switchingTimes': {0.3, 1, 0.3, 1, }
+ #### 'trot2.modeSequence': {SF, SS, FS, SS, }
+[loadDynamicQRMap] Total loaded 0 dynamic QR pairs.
+dynamic_qr_file: /root/kuavo_ws/src/humanoid-control/humanoid_controllers/config/kuavo_v42/mpc/dynamic_qr.info
+[SwingTrajectoryPlanner] num_arm_joints_ = 8
+build cppad model complete...
+[33mWARNING: Loaded at least one default value in matrix: "Q"[0m
+>>>>>>>>>>>>>>>>>>>> Creating new instance of HumanoidInterfaceDrake <<<<<<<<<<
+Created JSONConfigReader
+Will try to load config from: /root/kuavo_ws/src/kuavo_assets/config/kuavo_v42/kuavo.json
+[33mWARNING: Loaded at least one default value in matrix: "R"[0m
+Loaded config file
+[31mKey not found: useVrArmKpKd[0m
+[31mKey not found: vr_joint_kp[0m
+[31mKey not found: vr_joint_kd[0m
+[31mKey not found: vr_ruiwo_kp[0m
+[31mKey not found: vr_ruiwo_kd[0m
+Loaded kuavo settings
+foot width: 0.173
+squat joint state solve successfull!!! 
+squat state is     0.999657  9.72572e-08    0.0261775  2.39959e-08   -0.0116768 -0.000181116     0.627074    0.0282058   0.00147758     -1.06099      1.88089    -0.872243   -0.0282437   -0.0254937  -0.00133626     -1.06174      1.88179    -0.872397    0.0255295
+squat_z should be bigger than 0.673
+foot width: 0.173
+q_initial_: 
+0.999657, 3.04809e-07, 0.0261768, 3.66248e-07, 0.000409764, -0.000171895, 0.832264, 0.0200081, 0.00104652, -0.43402, 0.805799, -0.424128, -0.0200362, -0.0181149, -0.000949434, -0.434264, 0.806728, -0.424815, 0.0181387, 
+>>>>>>>>>>>>>>>>>>>> HumanoidInterfaceDrake INFO <<<<<<<<<<<<<<<<<<<<<<<<<
+Robot version: RobotVersion(42)
+Real: 1
+Time step: 0.002
+Total mass: 55
+Total mass (with arm): 55
+>>>>>>>>>>>>>>>>>>>> HumanoidInterfaceDrake INFO <<<<<<<<<<<<<<<<<<<<<<<<<
+[0m[ INFO ][2026-06-11-15:08:21][/humanoid_quest_control_with_arm]: The TargetTrajectories is publishing on humanoid_mpc_target topic.[0m
+get referenceFile: /root/kuavo_ws/src/humanoid-control/humanoid_controllers/config/kuavo_v42/command/reference.info
+Robot type: 2 (1 for wheel robot, 0 for biped)
+[0m[ INFO ][2026-06-11-15:08:21][/humanoid_quest_control_with_arm]: [QuestControlFSM] wheel_ik: false[0m
+[0m[ INFO ][2026-06-11-15:08:21][/humanoid_quest_control_with_arm]: [QuestControlFSM] use_cpp_incremental_ik: false[0m
+>>>>>>>>>>>>>>>>>>>> Creating new instance of HumanoidInterfaceDrake <<<<<<<<<<
+Created JSONConfigReader
+Will try to load config from: /root/kuavo_ws/src/kuavo_assets/config/kuavo_v42/kuavo.json
+Loaded config file
+[31mKey not found: useVrArmKpKd[0m
+[31mKey not found: vr_joint_kp[0m
+[31mKey not found: vr_joint_kd[0m
+[31mKey not found: vr_ruiwo_kp[0m
+[31mKey not found: vr_ruiwo_kd[0m
+Loaded kuavo settings
+foot width: 0.173
+squat joint state solve successfull!!! 
+squat state is     0.999657  9.72572e-08    0.0261775  2.39959e-08   -0.0116768 -0.000181116     0.627074    0.0282058   0.00147758     -1.06099      1.88089    -0.872243   -0.0282437   -0.0254937  -0.00133626     -1.06174      1.88179    -0.872397    0.0255295
+squat_z should be bigger than 0.673
+foot width: 0.173
+q_initial_: 
+0.999657, 3.04809e-07, 0.0261768, 3.66248e-07, 0.000409764, -0.000171895, 0.832264, 0.0200081, 0.00104652, -0.43402, 0.805799, -0.424128, -0.0200362, -0.0181149, -0.000949434, -0.434264, 0.806728, -0.424815, 0.0181387, 
+>>>>>>>>>>>>>>>>>>>> HumanoidInterfaceDrake INFO <<<<<<<<<<<<<<<<<<<<<<<<<
+Robot version: RobotVersion(42)
+Real: 1
+Time step: 0.002
+Total mass: 55
+Total mass (with arm): 55
+>>>>>>>>>>>>>>>>>>>> HumanoidInterfaceDrake INFO <<<<<<<<<<<<<<<<<<<<<<<<<
+only_half_up_body: 0
+[0m[ INFO ][2026-06-11-15:08:21][/humanoid_sqp_mpc]: MPC node is setting up ...[0m
+[0m[ INFO ][2026-06-11-15:08:21][/humanoid_sqp_mpc]: Publishing SLQ-MPC messages on a separate thread.[0m
+[0m[ INFO ][2026-06-11-15:08:21][/humanoid_sqp_mpc]: MPC node is ready.[0m
+[0m[ INFO ][2026-06-11-15:08:21][/humanoid_sqp_mpc]: Start spinning now ...[0m
+[33m[ WARN ][2026-06-11-15:08:21][/humanoid_quest_control_with_arm]: waist_yaw_max not found, using default: 0[0m
+[0m[ INFO ][2026-06-11-15:08:22][/nodelet_controller]: Loading nodelet /nodelet_controller of type HumanoidControllerNodelet to manager nodelet_manager with the following remappings:[0m
+[0m[ INFO ][2026-06-11-15:08:22][/nodelet_controller]: waitForService: Service [/nodelet_manager/load_nodelet] has not been advertised, waiting...[0m
+Loading gait file: /root/kuavo_ws/src/humanoid-control/humanoid_controllers/config/kuavo_v42/command/gait.info
+[0m[ INFO ][2026-06-11-15:08:22][/humanoid_gait_switch_by_name]: humanoid_mpc_gait_switch_by_name node is setting up ...[0m
+[0m[ INFO ][2026-06-11-15:08:22][/humanoid_gait_switch_by_name]: humanoid_mpc_gait_switch_by_name command node is ready.[0m
+[0m[ INFO ][2026-06-11-15:08:24][/humanoid_joy_control_auto_gait_with_vel]: The TargetTrajectories is publishing on humanoid_mpc_target topic.[0m
+[0m[ INFO ][2026-06-11-15:08:24][/humanoid_joy_control_auto_gait_with_vel]: [JoyControl] Robot type: 2 (1=wheel, 2=humanoid)[0m
+[0m[ INFO ][2026-06-11-15:08:24][/humanoid_joy_control_auto_gait_with_vel]: Repository root path: /root/kuavo_ws/devel/share/humanoid_controllers/../../../[0m
+[0m[ INFO ][2026-06-11-15:08:24][/humanoid_joy_control_auto_gait_with_vel]: Loading joystick mapping from /root/kuavo_ws/src/humanoid-control/humanoid_controllers/launch/joy/sim.json[0m
+button:BUTTON_BACK item.value():6
+button:BUTTON_LB item.value():4
+button:BUTTON_RB item.value():5
+button:BUTTON_RL item.value():2
+button:BUTTON_STANCE item.value():0
+button:BUTTON_START item.value():7
+button:BUTTON_TROT item.value():1
+button:BUTTON_WALK item.value():3
+[0m[ INFO ][2026-06-11-15:08:24][/humanoid_joy_control_auto_gait_with_vel]: Loading joystick sensitivity: 40[0m
+[0m[ INFO ][2026-06-11-15:08:24][/humanoid_joy_control_auto_gait_with_vel]: Loading joy_execute_action_ value: 0[0m
+>>>>>>>>>>>>>>>>>>>> Creating new instance of HumanoidInterfaceDrake <<<<<<<<<<
+Created JSONConfigReader
+Will try to load config from: /root/kuavo_ws/src/kuavo_assets/config/kuavo_v42/kuavo.json
+Loaded config file
+[31mKey not found: useVrArmKpKd[0m
+[31mKey not found: vr_joint_kp[0m
+[31mKey not found: vr_joint_kd[0m
+[31mKey not found: vr_ruiwo_kp[0m
+[31mKey not found: vr_ruiwo_kd[0m
+Loaded kuavo settings
+foot width: 0.173
+squat joint state solve successfull!!! 
+squat state is     0.999657  9.72572e-08    0.0261775  2.39959e-08   -0.0116768 -0.000181116     0.627074    0.0282058   0.00147758     -1.06099      1.88089    -0.872243   -0.0282437   -0.0254937  -0.00133626     -1.06174      1.88179    -0.872397    0.0255295
+squat_z should be bigger than 0.673
+foot width: 0.173
+q_initial_: 
+0.999657, 3.04809e-07, 0.0261768, 3.66248e-07, 0.000409764, -0.000171895, 0.832264, 0.0200081, 0.00104652, -0.43402, 0.805799, -0.424128, -0.0200362, -0.0181149, -0.000949434, -0.434264, 0.806728, -0.424815, 0.0181387, 
+>>>>>>>>>>>>>>>>>>>> HumanoidInterfaceDrake INFO <<<<<<<<<<<<<<<<<<<<<<<<<
+Robot version: RobotVersion(42)
+Real: 1
+Time step: 0.002
+Total mass: 55
+Total mass (with arm): 55
+[33m[ WARN ][2026-06-11-15:08:24][/humanoid_joy_control_auto_gait_with_vel]: cmdvelLinearZLimit not found, using default: 0.3[0m
+>>>>>>>>>>>>>>>>>>>> HumanoidInterfaceDrake INFO <<<<<<<<<<<<<<<<<<<<<<<<<
+cmdvelLinearZLimit:0.3
+[33m[ WARN ][2026-06-11-15:08:24][/humanoid_joy_control_auto_gait_with_vel]: waist_yaw_max not found, using default: 0[0m
+Loading turn zones from: /root/kuavo_ws/src/humanoid-control/humanoid_interface_ros/config/step_turn.yaml
+Loading 4 turn zones from YAML file...
+Total turn zones loaded: 8
+[0m[ INFO ][2026-06-11-15:08:26][/humanoid_quest_control_with_arm]: humanoid_mpc_mode_schedule node is setting up ...[0m
+model_path: /root/kuavo_ws/src/kuavo_assets/models/biped_s42/urdf/drake/biped_v3_arm.urdf
+control_hand_side: 2
+model_config_file: /root/kuavo_ws/src/kuavo_assets/config/kuavo_v42/kuavo.json
+single_arm_num: 7
+custom_eef_frame_pos:  0  0 -0
+original frame_name: 
+ base_link
+ zarm_l7_end_effector
+ zarm_r7_end_effector
+ zarm_l4_link
+ zarm_r4_link
+print_ik_info: 1
+Work space radius: 0.526505
+[0m[ INFO ][2026-06-11-15:08:27][/nodelet_manager]: Initializing nodelet with 10 worker threads.[0m
+[0m[ INFO ][2026-06-11-15:08:27][/nodelet_controller]: waitForService: Service [/nodelet_manager/load_nodelet] is now available.[0m
+[0m[ INFO ][2026-06-11-15:08:27][/nodelet_manager]: Initializing Mujoco nodelet...[0m
+[0m[ INFO ][2026-06-11-15:08:27][/nodelet_manager]: HumanoidControllerNodelet nodelet initialized.[0m
+[MujocoActuatorDynamicsCompensator] Loaded params from "/root/kuavo_ws/src/mujoco/config/actuator_dynamics_config.yaml"
+
+[MujocoActuatorDynamicsCompensator] Parameters Table:
+========================================================================================================================
+Joint Armature    Damping     FrictionLoss   FrictionThreshold FrictionAlpha  
+------------------------------------------------------------------------------------------------------------------------
+1     0.000000    0.000000    0.000000       0.850000          100.0          
+2     0.000000    0.000000    0.000000       0.850000          100.0          
+3     0.000000    0.000000    0.000000       0.850000          100.0          
+4     0.000000    0.000000    0.000000       0.850000          100.0          
+5     0.000000    0.000000    0.000000       0.085000          100.0          
+6     0.000000    0.000000    0.000000       0.085000          100.0          
+7     0.000000    0.000000    0.000000       0.085000          100.0          
+8     0.000000    0.000000    0.000000       0.850000          100.0          
+9     0.000000    0.000000    0.000000       0.850000          100.0          
+10    0.000000    0.000000    0.000000       0.850000          100.0          
+11    0.000000    0.000000    0.000000       0.850000          100.0          
+12    0.000000    0.000000    0.000000       0.085000          100.0          
+13    0.000000    0.000000    0.000000       0.085000          100.0          
+14    0.000000    0.000000    0.000000       0.085000          100.0          
+========================================================================================================================
+
+MuJoCo version 3.0.1
+[0m[ INFO ][2026-06-11-15:08:27][/nodelet_manager]: Mujoco Frequency: 1000.000000 Hz[0m
+[0m[ INFO ][2026-06-11-15:08:27][/nodelet_manager]: run_mujoco_camera: 0[0m
+[0m[ INFO ][2026-06-11-15:08:27][/nodelet_manager]: Only half up body mode: false[0m
+[mujoco_node] robot_type param: 2
+[0m[ INFO ][2026-06-11-15:08:27][/nodelet_manager]: [32mEnd effector type: qiangnao[0m[0m
+[0m[ INFO ][2026-06-11-15:08:27][/nodelet_manager]: [32mLeft arm end joint: zarm_l7_joint[0m[0m
+[0m[ INFO ][2026-06-11-15:08:27][/nodelet_manager]: [32mRight arm end joint: zarm_r7_joint[0m[0m
+[0m[ INFO ][2026-06-11-15:08:27][/nodelet_manager]: [32mNUM_JOINT from config: 28[0m[0m
+[0m[ INFO ][2026-06-11-15:08:28][/nodelet_manager]: Initializing HumanoidControllerNodelet nodelet...[0m
+[0m[ INFO ][2026-06-11-15:08:28][/nodelet_manager]: HumanoidControllerNodelet nodelet initialized.[0m
+[controllerNodelet] /nodelet_robot_type not found, using default: 2
+Using nomal estimator
+[0m[ INFO ][2026-06-11-15:08:28][/nodelet_manager]: Initializing RosbagNodelet nodelet...[0m
+[0m[ INFO ][2026-06-11-15:08:28][/nodelet_manager]: Loaded max_splits from parameter server: 8[0m
+Loading topics from config file: /root/kuavo_ws/src/humanoid-control/humanoid_controllers/config/log_topics.yaml
+Log Topics number: 88
+[0m[ INFO ][2026-06-11-15:08:28][/nodelet_manager]: ========================================[0m
+[0m[ INFO ][2026-06-11-15:08:28][/nodelet_manager]:       START CLEAN ROS LOG DIRECTORY     [0m
+[0m[ INFO ][2026-06-11-15:08:28][/nodelet_manager]: ========================================[0m
+[0m[ INFO ][2026-06-11-15:08:28][/nodelet_manager]: Loaded enable_bag_cleanup from parameter server: false[0m
+[0m[ INFO ][2026-06-11-15:08:28][/nodelet_manager]: enable_bag_cleanup is false, skip cleanRosBagDirectory.[0m
+ROS coredump directory not found: /root/.ros/coredumps
+[0m[ INFO ][2026-06-11-15:08:28][/nodelet_manager]: Total size of ROS log files 3.89GB is less than maxSize: 64.00GB[0m
+[0m[ INFO ][2026-06-11-15:08:28][/nodelet_manager]: ========================================[0m
+[0m[ INFO ][2026-06-11-15:08:28][/nodelet_manager]:      CLEAN ROS LOG DIRECTORY FINISHED   [0m
+[0m[ INFO ][2026-06-11-15:08:28][/nodelet_manager]: ========================================[0m
+[0m[ INFO ][2026-06-11-15:08:28][/nodelet_manager]: RosbagNodelet nodelet initialized.[0m
+>>>>>>>>>>>>>>>>>>>> Creating new instance of HumanoidInterfaceDrake <<<<<<<<<<
+Created JSONConfigReader
+Will try to load config from: /root/kuavo_ws/src/kuavo_assets/config/kuavo_v42/kuavo.json
+Loaded config file
+[31mKey not found: useVrArmKpKd[0m
+[31mKey not found: vr_joint_kp[0m
+[31mKey not found: vr_joint_kd[0m
+[31mKey not found: vr_ruiwo_kp[0m
+[31mKey not found: vr_ruiwo_kd[0m
+Loaded kuavo settings
+Starting logging
+[0m[ INFO ][2026-06-11-15:08:28][/nodelet_manager]: Recording to '2026-06-11-23-08-28_0.bag'.[0m
+Physics thread started.
+[0m[ INFO ][2026-06-11-15:08:28][/nodelet_manager]: [mujoco_node.cc]: Get legged_robot_scene_param: /root/kuavo_ws/src/kuavo_assets/models/biped_s42/xml/scene.xml[0m
+foot width: 0.2
+squat joint state solve successfull!!! 
+squat state is 1.0  0.0  0.0  0.0  -0.0 -0.0 0.6  0.0  0.0  -1.1 1.9  -0.9 -0.0 -0.0 -0.0 -1.1 1.9  -0.9 0.0 
+squat_z should be bigger than 0.7
+foot width: 0.2
+q_initial_: 
+1.0, 0.0, 0.0, 0.0, 0.0, -0.0, 0.8, 0.0, 0.0, -0.4, 0.8, -0.4, -0.0, -0.0, -0.0, -0.4, 0.8, -0.4, 0.0, 
+>>>>>>>>>>>>>>>>>>>> HumanoidInterfaceDrake INFO <<<<<<<<<<<<<<<<<<<<<<<<<
+Robot version: RobotVersion(42)
+Real: 1
+Time step: 0.0
+Total mass: 55.0
+Total mass (with arm): 55.0
+>>>>>>>>>>>>>>>>>>>> HumanoidInterfaceDrake INFO <<<<<<<<<<<<<<<<<<<<<<<<<
+pull_up_force_threshold: 0.7
+enable_pull_up_protect: 1
+torso_interpolation_max_velocity: 0.1 m/s
+[0m[ INFO ][2026-06-11-15:08:28][/humanoid_Arm_time_target_control]: The TargetTrajectories is publishing on humanoid_mpc_target topic.[0m
+[0m[ INFO ][2026-06-11-15:08:28][/humanoid_Arm_time_target_control]: [ArmTrajNode]: Waiting for first observation...[0m
+[0m[ INFO ][2026-06-11-15:08:28][/humanoid_VR_hand_control]: The TargetTrajectories is publishing on humanoid_mpc_target topic.[0m
+[0m[ INFO ][2026-06-11-15:08:28][/humanoid_VR_hand_control]: [VRHandCommandNode]: Waiting for first observation...[0m
+networkModelPath_/root/kuavo_ws/src/humanoid-control/humanoid_controllers/model/networks[0m[ INFO ][2026-06-11-15:08:29][/nodelet_manager]: [humanoidController] WBC rate initialized at 1000 Hz[0m
+[0m[ INFO ][2026-06-11-15:08:29][/nodelet_manager]: [humanoidController] Sensor frequency: 1000 Hz, sensor_dt: 0.001 s[0m
+[0m[ INFO ][2026-06-11-15:08:29][/nodelet_manager]: Loading joystick sensitivity: 40[0m
+DARE solver converged in 1000 iterations.
+[HumanoidInterface] Loading task file: "/root/kuavo_ws/src/humanoid-control/humanoid_controllers/config/kuavo_v42/mpc/task.info"
+[HumanoidInterface] Loading Pinocchio model from: "/root/kuavo_ws/src/kuavo_assets/models/biped_s42/urdf/biped_s42.urdf"
+[HumanoidInterface] Loading target command settings from: "/root/kuavo_ws/src/humanoid-control/humanoid_controllers/config/kuavo_v42/command/reference.info"
+Loading Model Settings from file: /root/kuavo_ws/src/humanoid-control/humanoid_controllers/config/kuavo_v42/mpc/task.info
+[ModelSettings]:Cppad Model folder: /var/ocs2/kuavo_v42/md5_3f2e3f24/0/20dof
+[ModelSettings::loadModelSettings] Warning: jointNames size is not equal to mpcArmsDof + mpcLegsDof + mpcWaistDof, scaling with mpcArmsDof
+gaitFile:/root/kuavo_ws/src/humanoid-control/humanoid_controllers/config/kuavo_v42/command/gait.info
+loading gait: stance
+ #### 'stance.switchingTimes': {0.5, }
+ #### 'stance.modeSequence': {SS, }
+loading gait: trot
+ #### 'trot.switchingTimes': {0.16, 0.35, 0.16, 0.35, }
+ #### 'trot.modeSequence': {SS, SF, SS, FS, }
+loading gait: jump
+ #### 'jump.switchingTimes': {0.2, 0.3, }
+ #### 'jump.modeSequence': {SS, FF, }
+loading gait: sl
+ #### 'sl.switchingTimes': {0.4, }
+ #### 'sl.modeSequence': {SF, }
+loading gait: walk
+ #### 'walk.switchingTimes': {0.05, 0.07, 0.35, 0.04, 0.05, 0.07, 0.35, 0.04, }
+ #### 'walk.modeSequence': {SS, ST, SF, SH, SS, TS, FS, HS, }
+loading gait: walk2
+ #### 'walk2.switchingTimes': {0.1, 0.15, 0.3, 0.15, 0.1, 0.15, 0.3, 0.15, }
+ #### 'walk2.modeSequence': {SS, ST, SF, SH, SS, TS, FS, HS, }
+loading gait: trot2
+ #### 'trot2.switchingTimes': {0.3, 1, 0.3, 1, }
+ #### 'trot2.modeSequence': {SF, SS, FS, SS, }
+[SwitchedModelReferenceManager]: Get armRealDof: 14
+[loadDynamicQRMap] Total loaded 0 dynamic QR pairs.
+dynamic_qr_file: /root/kuavo_ws/src/humanoid-control/humanoid_controllers/config/kuavo_v42/mpc/dynamic_qr.info
+[SwingTrajectoryPlanner] num_arm_joints_ = 8
+[mujoco_node] Using ROS param: biped (双足) robot structure.
+l_leg_joints: addr={ qpos: [7, 12], qdof: [6, 11], ctrl: [0, 5] }
+r_leg_joints: addr={ qpos: [13, 18], qdof: [12, 17], ctrl: [6, 11] }
+[31mWarning: Invalid joint index for joints waist_yaw_joint (id=-1) and waist_yaw_joint (id=-1)[0m
+left_arm_end_joint: zarm_l7_joint
+right_arm_end_joint: zarm_r7_joint
+r_arm_joints: addr={ qpos: [19, 25], qdof: [18, 24], ctrl: [12, 18] }
+r_arm_joints: addr={ qpos: [26, 32], qdof: [25, 31], ctrl: [19, 25] }
+head_joints: addr={ qpos: [33, 34], qdof: [32, 33], ctrl: [26, 27] }
+mujoco totalMass: 55.0
+build cppad model complete...
+LLeg joints size: 6
+RLeg joints size: 6
+Waist joints size: 0
+LArm joints size: 7
+RArm joints size: 7
+Head joints size: 2
+[32mnumJoints: 28[0m
+[32mnumJoints(without dexhand): 28[0m
+[32mtotal qpos (m->nq): 35[0m
+[33mWARNING: Loaded at least one default value in matrix: "Q"[0m
+[33mWARNING: Loaded at least one default value in matrix: "R"[0m
+[mujoco_node]: waiting for init qpos
+[0m[ INFO ][2026-06-11-15:08:30][/nodelet_manager]: MRT node is setting up ...[0m
+[0m[ INFO ][2026-06-11-15:08:30][/nodelet_manager]: Publishing MRT messages on a separate thread.[0m
+[0m[ INFO ][2026-06-11-15:08:30][/nodelet_manager]: MRT node is ready.[0m
+HumanoidInterface_->getCentroidalModelInfo().robotMass:55.0
+Loading Model Settings from file: /root/kuavo_ws/src/humanoid-control/humanoid_controllers/config/kuavo_v42/mpc/task.info
+[ModelSettings]:Cppad Model folder: /var/ocs2/kuavo_v42/md5_default/0/20dof
+[ModelSettings::loadModelSettings] Warning: jointNames size is not equal to mpcArmsDof + mpcLegsDof + mpcWaistDof, scaling with mpcArmsDof
+[33m[ WARN ][2026-06-11-15:08:30][/nodelet_manager]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.[0m
+ankle_solver_type: 1
+[AnkleSolver] ankle_solver_type: 1
+controller initial_state_:0.0  0.0  0.0  0.0  0.0  0.0  0.0  -0.0 0.8  0.0  0.1  0.0  0.0  0.0  -0.4 0.8  -0.4 -0.0 -0.0 -0.0 -0.4 0.8  -0.4 0.0 
+controller squat_initial_state_:0.0  0.0  0.0  0.0  0.0  0.0  -0.0 -0.0 0.6  0.0  0.1  0.0  0.0  0.0  -1.1 1.9  -0.9 -0.0 -0.0 -0.0 -1.1 1.9  -0.9 0.0 
+gait_map size: 7
+[0m[ INFO ][2026-06-11-15:08:30][/nodelet_manager]: Get init qpos [0m
+0.0, -0.0, 0.8, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.4, 0.8, -0.4, -0.0, -0.0, -0.0, -0.4, 0.8, -0.4, 0.0, 
+[33mWARNING: Loaded at least one default value in matrix: "joint_kp_"[0m
+[33mWARNING: Loaded at least one default value in matrix: "joint_kd_"[0m
+[33mWARNING: Loaded at least one default value in matrix: "joint_kp_walking_"[0m
+[33mWARNING: Loaded at least one default value in matrix: "joint_kd_walking_"[0m
+defalutArmPosMPC_: 0.1  0.0  -0.0 -0.4 -0.0 -0.0 -0.0 0.1  0.0  -0.0 -0.4 0.0  0.0  0.0 
+Head joint zhead_1_joint lower_limit: -90.0 upper_limit: 90.0
+Head joint zhead_2_joint lower_limit: -30.0 upper_limit: 30.0
+[33mWARNING: Loaded at least one default value in matrix: "jointStateLimit"[0m
+[33mWARNING: Loaded at least one default value in matrix: "defaultCotrolMode"[0m
+DDS communication disabled (compile with -DUSE_DDS or -DUSE_LEJU_DDS to enable)
+[0m[ INFO ][2026-06-11-15:08:30][/nodelet_manager]: [RLControllerManager] ROS services initialized[0m
+[33m[ WARN ][2026-06-11-15:08:30][/nodelet_manager]: [HumanoidController] RL not available, RL controllers will not be initialized[0m
+set Full Arm Force Model.
+wait for humanoid_sensors_data_buffer to be ready
+[0m[ INFO ][2026-06-11-15:08:31][/nodelet_manager]: Arm force application IDs: left=20, right=27[0m
+loop started.
+[33m[ WARN ][2026-06-11-15:08:31][/nodelet_manager]: Sim is not running, forward and publish data[0m
+humanoid_sensors_data_buffer is ready
+[33mWARNING: Loaded at least one default value in matrix: "Wbc_rdd_K_.stance"[0m
+[33mWARNING: Loaded at least one default value in matrix: "Wbc_rdd_K_.walk"[0m
+[33mWARNING: Loaded at least one default value in matrix: "Wbc_rdd_K_.stance"[0m
+[33mWARNING: Loaded at least one default value in matrix: "Wbc_rdd_K_.walk"[0m
+[0m[ INFO ][2026-06-11-15:08:31][/nodelet_manager]: [LBProtection] LB??????????????????: 2???[0m
+[33m[ WARN ][2026-06-11-15:08:31][/nodelet_manager]: [starting] initial_status_.size()=32 too small to set arm segment at 24 (need 14)[0m
+intial state:0.0  0.0  0.0  0.0  0.0  0.0  0.0  -0.0 0.8  0.0  0.1  0.0  0.0  0.0  -0.4 0.8  -0.4 -0.0 -0.0 -0.0 -0.4 0.8  -0.4 0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0 
+waitign for the first sensor data
+sensor data received
+eulerAngles_init: 0.0 0.1 0.0
+initial state(after updateStateEstimation): 0.0  -0.0 -0.0 0.0  0.0  0.0  0.0  -0.0 0.8  0.0  0.1  0.0  0.0  0.0  -0.4 0.8  -0.4 -0.0 -0.0 -0.0 -0.4 0.8  -0.4 0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0 
+[0m[ INFO ][2026-06-11-15:08:31][/nodelet_manager]: Initial policy has been received.[0m
+Waiting for sim_start service...
+[0m[ INFO ][2026-06-11-15:08:31][/nodelet_manager]: Received sim_start request: true[0m
+[0m[ INFO ][2026-06-11-15:08:31][/nodelet_manager]: sim_start Service call succeeded with message: Received sim_start request[0m
+Syncing with buffer humanoid_sensors_data_buffer
+Synced with buffer humanoid_sensors_data_buffer, threshold time: 1781190511.2
+Synced with buffer humanoid_sensors_data_buffer done!
+starting the controller
+[0m[ INFO ][2026-06-11-15:08:31][/nodelet_manager]: Wbc control frequency: 1000[0m
+[KalmanFilterEstimate] reset KalmanFilterEstimate
+eulerAngles_init: 0.0 0.1 0.0
+[0m[ INFO ][2026-06-11-15:08:31][/nodelet_manager]: [ResetKinematics] currentObservation_.state(9) invalid (size=32 or value=0.000000), using sensor yaw: 0.000001[0m
+[0m[ INFO ][2026-06-11-15:08:31][/nodelet_manager]: [ResetKinematics] initial_centroidal_state(9) before set: 0.000001[0m
+[0m[ INFO ][2026-06-11-15:08:31][/nodelet_manager]: [ResetKinematics] stanceState_mrt_.yaw=0.000001[0m
+[0m[ INFO ][2026-06-11-15:08:31][/nodelet_manager]: Set standUp start time: 1.78119e+09 end time: 1.78119e+09[0m
+[0m[ INFO ][2026-06-11-15:08:31][/nodelet_manager]: mode changed to SS[0m
+[0m[ INFO ][2026-06-11-15:08:31][/nodelet_manager]: Waiting for the initial policy ...[0m
+reset MPC node
+[33m[ WARN ][2026-06-11-15:08:31][/humanoid_sqp_mpc]: MPC should be reset first. Either call MPC_ROS_Interface::reset() or use the reset service.[0m
+[0m[ INFO ][2026-06-11-15:08:24][/humanoid_joy_control_auto_gait_with_vel]: humanoid_mpc_mode_schedule node is setting up ...[0m
+[0m[ INFO ][2026-06-11-15:08:24][/humanoid_joy_control_auto_gait_with_vel]: Loading commands config from: /root/kuavo_ws/devel/share/humanoid_controllers/../../..//src/humanoid-control/humanoid_controllers/config/commands.yaml[0m
+[JoyControl] send zero twist
+[33m[ WARN ][2026-06-11-15:08:31][/humanoid_sqp_mpc]: MPC should be reset first. Either call MPC_ROS_Interface::reset() or use the reset service.[0m
+
+#####################################################
+#####################################################
+#################  MPC is reset.  ###################
+#####################################################
+#####################################################
+[0m[ INFO ][2026-06-11-15:08:31][/nodelet_manager]: MPC node has been reset.[0m
+target_init:             0            0            0            0            0            0  0.000409764 -0.000171895     0.832264  7.49229e-07    0.0523599            0    0.0200081   0.00104652     -0.43402     0.805799    -0.424128   -0.0200362   -0.0181149 -0.000949434    -0.434264     0.806728    -0.424815    0.0181387            0            0            0            0            0            0            0            0
+feetHeightTrajectoriesEvents_[0].size() = 0
+[0m[ INFO ][2026-06-11-15:08:31][/humanoid_VR_hand_control]: [VRHandCommandNode]: First observation received.[0m
+[0m[ INFO ][2026-06-11-15:08:31][/humanoid_VR_hand_control]: [VRHandCommandNode]: Waiting for first ee pose...[0m
+
+ #### Switch Joint Accel Task:
+ #### =============================================================================
+ #### 'kp_sim'...............................................................500
+ #### 'kd_sim'..............................................................10.2
+ #### 'kp'...................................................................200
+ #### 'kd'..................................................................10.2
+ #### 'kp'.....................................................................0 (default)
+ #### 'kd'.....................................................................0 (default)
+
+ #### switchWbc Weight:
+ #### =============================================================================
+ #### 'Linear'.................................................................3
+ #### 'Angular'...............................................................10
+ #### 'JointAcc'..............................................................20
+ #### 'contactForce'.........................................................0.1
+[0m[ INFO ][2026-06-11-15:08:31][/nodelet_manager]: mode changed to SS[0m
+[0m[ INFO ][2026-06-11-15:08:31][/humanoid_Arm_time_target_control]: [ArmTrajNode]: First observation received.[0m
+[0m[ INFO ][2026-06-11-15:08:31][/humanoid_VR_hand_control]: [VRHandCommandNode]: First ee pose received.[0m
+[33m[ WARN ][2026-06-11-15:08:37][/nodelet_manager]: Failed to meet update rate! Took 0.022194483000000000961[0m
+[33m[ WARN ][2026-06-11-15:08:37][/nodelet_manager]: Failed to meet update rate! Took 0.031942646000000005091[0m
+[33m[ WARN ][2026-06-11-15:08:38][/nodelet_manager]: Failed to meet update rate! Took 0.021322108000000002809[0m
+[33m[ WARN ][2026-06-11-15:08:34][/nodelet_manager]: Detected jump back in time of 5.88905s. Clearing TF buffer.[0m
+[33m[ WARN ][2026-06-11-15:08:34][/rviz]: Detected jump back in time of 5.88916s. Clearing TF buffer.[0m
+[33m[ WARN ][2026-06-11-15:08:34][/nodelet_manager]: Detected jump back in time of 5.88903s. Clearing TF buffer.[0m
+[31m[ERROR ][2026-06-11-15:08:43][/nodelet_manager]: WBC Cycle time exceeded 1 second: 8661ms[0m
+[33m[ WARN ][2026-06-11-15:08:43][/nodelet_manager]: Failed to meet update rate! Took 8.6719168950000007356[0m
+[33m[ WARN ][2026-06-11-15:08:43][/nodelet_manager]: Failed to meet update rate! Took 8.6629368370000001676[0m
+[WARN ][2026-06-11-23:08:27][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:27][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:27][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:27][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:28][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:28][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:28][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:28][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:29][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:29][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:29][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:29][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:29][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:29][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:30][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:30][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:30][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:30][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:31][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:31][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:31][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:31][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:31][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:31][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:32][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:32][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:32][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:32][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:32][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:33][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:33][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:33][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:33][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:33][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:34][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:34][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:34][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:34][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:34][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:35][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:35][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:35][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:35][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:35][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:36][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:36][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:36][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:36][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:36][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:37][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:37][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:37][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:37][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:38][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:38][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:38][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:38][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:38][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:38][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:39][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:39][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:39][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:39][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:40][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:40][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:40][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:40][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:34][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:43][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:43][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:44][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:44][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:44][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:44][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:44][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:45][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:45][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:45][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:45][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:45][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:46][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:46][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:46][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:46][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:46][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:47][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:47][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:47][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:47][/system_info_publisher]: CPU temperature data is unavailable.
+[WARN ][2026-06-11-23:08:47][/system_info_publisher]: CPU temperature data is unavailable.

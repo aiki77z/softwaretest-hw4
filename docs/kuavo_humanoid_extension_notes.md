@@ -38,15 +38,20 @@ roslaunch humanoid_controllers load_kuavo_mujoco_sim.launch
 - 查阅 kuavo-ros-opensource 的 README，确认 MuJoCo、Gazebo、Isaac Sim 三种仿真入口。
 - 选择 MuJoCo 作为拓展仿真主方案。
 - 检查当前机器的 ROS、MuJoCo、Gazebo、Isaac Sim 和 Docker 可用性。
+- 通过 WSL2 + Docker Desktop + kuavo Docker 环境补齐 ROS/MuJoCo 运行条件。
+- 完成 `humanoid_controllers` 编译修复，生成 `libnodelet_controller.so`，使 `HumanoidControllerNodelet` 能被加载。
+- 使用 `roslaunch humanoid_controllers load_kuavo_mujoco_sim.launch joystick_type:=sim` 实际启动 MuJoCo 仿真。
+- 采集三轮控制台日志和资源采样，保存于 `humanoid/run1-3/run*/`。
+- 使用 `scripts/analyze_humanoid_logs.py` 生成 `humanoid/analysis_summary.md` 汇总结果。
 - 设计不少于 3 个功能模块的测试任务。
 - 设计不少于 2 项性能指标测试。
 
-未实际完成：
+当前限制：
 
-- 未能启动 `roslaunch humanoid_controllers load_kuavo_mujoco_sim.launch`。
-- 未能打开人形机器人 MuJoCo 仿真窗口。
-- 未能观察到真实机器人站立、行走、转向或步态切换行为。
-- 未生成真实的 kuavo 仿真运行日志、topic 数据或资源采样 CSV。
+- Run 1 出现 `REQUIRED process [nodelet_controller-12] has died`，作为异常退出样本处理。
+- Run 2 和 Run 3 均达到 controller、MuJoCo、physics-start 和 rosbag 记录信号，作为有效运行样本。
+- 日志能证明步态配置、控制输入节点和 MuJoCo 物理线程启动；具体前进/转向位移主要依赖 MuJoCo 窗口人工观察，未做数值化轨迹统计。
+- WBC 周期超时和 `Failed to meet update rate` 告警说明 Docker/WSL 环境下实时性不足，需要在报告中作为性能风险说明。
 
 ## 4. 后续可复跑步骤
 
@@ -95,4 +100,4 @@ roslaunch humanoid_controllers load_kuavo_mujoco_sim.launch joystick_type:=sim
 
 ## 7. 结论
 
-当前拓展内容完成了环境检查和测试设计，但受本机环境限制，未完成 kuavo 人形机器人仿真实际运行。后续需要在可用 ROS/MuJoCo 或 Docker 环境中补跑 launch，并将真实运动观察、topic 证据和性能数据补充到测试报告中。
+当前拓展内容已完成环境检查、Docker/WSL 运行环境搭建、MuJoCo 仿真启动、三轮日志采集和资源采样分析。三轮均达到控制器、MuJoCo 和物理线程启动信号，其中 Run 2 与 Run 3 未出现 required 进程退出，可作为有效运行样本。主要风险是 Docker/WSL 环境实时性不足，表现为 WBC 周期超时和较高 CPU 峰值。

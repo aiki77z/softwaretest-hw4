@@ -1,0 +1,238 @@
+2026-06-11 23:07:59
+    PID COMMAND         %CPU %MEM
+   3503 git             43.2  0.1
+   3410 git             17.9  0.1
+   3253 zsh              0.5  0.1
+     88 zsh              0.1  0.1
+      1 zsh              0.0  0.0
+    419 zsh              0.0  0.0
+   2233 zsh              0.0  0.0
+   2234 tee              0.0  0.0
+   3391 zsh              0.0  0.0
+   3404 zsh              0.0  0.0
+   3407 zsh              0.0  0.0
+   3408 zsh              0.0  0.0
+   3409 tail             0.0  0.0
+   3484 zsh              0.0  0.0
+---
+2026-06-11 23:08:04
+    PID COMMAND         %CPU %MEM
+   3542 roslaunch       58.0  0.5
+   3503 git             34.3  0.1
+   3410 git             17.0  0.1
+   3253 zsh              0.5  0.1
+     88 zsh              0.1  0.1
+      1 zsh              0.0  0.0
+    419 zsh              0.0  0.0
+   2233 zsh              0.0  0.0
+   2234 tee              0.0  0.0
+   3391 zsh              0.0  0.0
+   3404 zsh              0.0  0.0
+   3407 zsh              0.0  0.0
+   3408 zsh              0.0  0.0
+   3409 tail             0.0  0.0
+---
+2026-06-11 23:08:11
+    PID COMMAND         %CPU %MEM
+   3503 git             30.5  0.1
+   3542 roslaunch       28.0  0.5
+   3410 git             15.7  0.1
+   3253 zsh              0.4  0.1
+     88 zsh              0.1  0.1
+      1 zsh              0.0  0.0
+    419 zsh              0.0  0.0
+   2233 zsh              0.0  0.0
+   2234 tee              0.0  0.0
+   3391 zsh              0.0  0.0
+   3404 zsh              0.0  0.0
+   3407 zsh              0.0  0.0
+   3408 zsh              0.0  0.0
+   3409 tail             0.0  0.0
+---
+2026-06-11 23:08:16
+    PID COMMAND         %CPU %MEM
+   3586 rosmaster       53.5  0.5
+   3503 git             26.0  0.1
+   3542 roslaunch       20.3  0.6
+   3410 git             14.9  0.1
+   3253 zsh              0.4  0.1
+     88 zsh              0.1  0.1
+      1 zsh              0.0  0.0
+    419 zsh              0.0  0.0
+   2233 zsh              0.0  0.0
+   2234 tee              0.0  0.0
+   3391 zsh              0.0  0.0
+   3404 zsh              0.0  0.0
+   3407 zsh              0.0  0.0
+   3408 zsh              0.0  0.0
+---
+2026-06-11 23:08:21
+    PID COMMAND         %CPU %MEM
+   3652 humanoid_sqp_mp 27.0  2.4
+   3586 rosmaster       25.6  0.5
+   3503 git             22.4  0.1
+   3796 humanoid_quest_ 18.0  1.2
+   3542 roslaunch       16.9  0.6
+   3410 git             14.5  0.1
+   3631 rviz             8.8  1.9
+   3727 humanoid_VR_han  7.5  1.0
+   3681 humanoid_hand_c  6.5  1.2
+   3737 humanoid_gait_c  6.5  1.0
+   3679 gnome-terminal-  5.5  0.5
+   3657 gnome-terminal   2.3  0.2
+   3822 humanoid_Arm_ti  2.0  0.3
+   3623 rosout           1.0  0.2
+---
+2026-06-11 23:08:26
+    PID COMMAND         %CPU %MEM
+   3990 python3         95.5  0.5
+   3970 python3         73.6  0.5
+   3631 rviz            32.3  4.9
+   3586 rosmaster       21.7  0.5
+   3503 git             20.2  0.1
+   3542 roslaunch       14.6  0.6
+   3410 git             13.8  0.1
+   3652 humanoid_sqp_mp 11.3  2.4
+   4029 arms_ik_node    10.0  0.8
+   3796 humanoid_quest_  8.0  1.2
+   3909 nodelet          5.2  0.3
+   3946 humanoid_joy_co  5.2  1.2
+   3952 gnome-terminal-  3.3  0.5
+   3897 humanoid_gait_s  2.8  1.0
+---
+2026-06-11 23:08:31
+    PID COMMAND         %CPU %MEM
+   3909 nodelet          167 11.4
+   3631 rviz            65.1  5.0
+   3652 humanoid_sqp_mp 31.3  2.7
+   3990 python3         30.2  0.5
+   3970 python3         28.3  0.5
+   3586 rosmaster       23.8  0.6
+   3503 git             18.6  0.1
+   3410 git             13.5  0.1
+   3542 roslaunch       12.2  0.6
+   3796 humanoid_quest_  7.0  1.2
+   4029 arms_ik_node     6.1  1.0
+   3946 humanoid_joy_co  5.2  1.2
+   3996 kuavo_monitor_n  3.1  0.2
+   3727 humanoid_VR_han  2.7  1.0
+---
+2026-06-11 23:08:36
+    PID COMMAND         %CPU %MEM
+   3909 nodelet          308 11.6
+   3652 humanoid_sqp_mp  147  2.7
+   3631 rviz            94.9  4.6
+   3586 rosmaster       24.0  0.6
+   3990 python3         19.4  0.5
+   3503 git             18.6  0.1
+   3970 python3         17.8  0.5
+   3410 git             13.1  0.1
+   3542 roslaunch       10.4  0.6
+   3796 humanoid_quest_  5.7  1.2
+   3946 humanoid_joy_co  5.0  1.2
+   3996 kuavo_monitor_n  4.5  0.2
+   4029 arms_ik_node     4.2  1.0
+   3822 humanoid_Arm_ti  3.4  0.3
+---
+2026-06-11 23:08:44
+    PID COMMAND         %CPU %MEM
+   3909 nodelet          382 11.6
+   3652 humanoid_sqp_mp  206  2.7
+   3631 rviz             114  5.0
+   3586 rosmaster       23.1  0.6
+   3503 git             17.5  0.1
+   3990 python3         14.8  0.5
+   3970 python3         13.1  0.5
+   3410 git             12.8  0.1
+   3542 roslaunch        9.1  0.6
+   3996 kuavo_monitor_n  5.1  0.2
+   3796 humanoid_quest_  5.0  1.2
+   3946 humanoid_joy_co  4.8  1.2
+   3822 humanoid_Arm_ti  4.1  0.3
+   4029 arms_ik_node     3.6  1.0
+---
+2026-06-11 23:08:49
+    PID COMMAND         %CPU %MEM
+   3909 nodelet          415 11.6
+   3652 humanoid_sqp_mp  239  2.7
+   3631 rviz             126  5.0
+   3586 rosmaster       22.4  0.6
+   3503 git             16.7  0.1
+   3990 python3         12.8  0.5
+   3410 git             12.7  0.1
+   3542 roslaunch        8.1  0.6
+   3946 humanoid_joy_co  4.7  1.1
+   3796 humanoid_quest_  4.6  1.2
+   3681 humanoid_hand_c  2.4  1.2
+   3727 humanoid_VR_han  2.4  1.0
+   3737 humanoid_gait_c  1.1  1.0
+   3915 nodelet          0.8  0.3
+---
+2026-06-11 23:08:54
+    PID COMMAND         %CPU %MEM
+   3909 nodelet          347 11.6
+   3652 humanoid_sqp_mp  203  2.2
+   3631 rviz             138  5.0
+   3586 rosmaster       19.8  0.6
+   3503 git             16.2  0.3
+   3410 git             12.7  0.1
+   3542 roslaunch        7.3  0.6
+   3796 humanoid_quest_  3.9  1.1
+   3946 humanoid_joy_co  3.9  1.1
+   3681 humanoid_hand_c  2.3  1.1
+   3727 humanoid_VR_han  2.0  0.9
+   3915 nodelet          0.7  0.3
+   3917 nodelet          0.6  0.3
+   3933 nodelet          0.6  0.3
+---
+2026-06-11 23:08:59
+    PID COMMAND         %CPU %MEM
+   3909 nodelet          299 11.6
+   3652 humanoid_sqp_mp  176  2.2
+   3631 rviz             148  5.0
+   3586 rosmaster       17.6  0.6
+   3503 git             15.7  0.1
+   3410 git             12.9  0.1
+   3542 roslaunch        6.7  0.6
+   3796 humanoid_quest_  3.3  1.1
+   3946 humanoid_joy_co  3.3  1.1
+   3681 humanoid_hand_c  2.0  1.1
+   3727 humanoid_VR_han  1.7  0.9
+   3915 nodelet          0.6  0.3
+   3917 nodelet          0.6  0.3
+   3933 nodelet          0.6  0.3
+---
+2026-06-11 23:09:04
+    PID COMMAND         %CPU %MEM
+   3652 humanoid_sqp_mp  156  2.2
+   3631 rviz             145  4.7
+   3586 rosmaster       16.3  0.6
+   3503 git             15.2  0.1
+   3410 git             13.0  0.1
+   3542 roslaunch        6.2  0.6
+   3623 rosout           0.4  0.2
+   3253 zsh              0.2  0.1
+     88 zsh              0.1  0.1
+      1 zsh              0.0  0.0
+    419 zsh              0.0  0.0
+   2233 zsh              0.0  0.0
+   2234 tee              0.0  0.0
+   3391 zsh              0.0  0.0
+---
+2026-06-11 23:09:09
+    PID COMMAND         %CPU %MEM
+   3631 rviz             131  9.2
+   3586 rosmaster       14.8  0.6
+   3503 git             14.5  0.1
+   3410 git             13.0  0.1
+   3542 roslaunch        5.7  0.6
+   3623 rosout           0.3  0.2
+   3253 zsh              0.2  0.1
+     88 zsh              0.1  0.1
+      1 zsh              0.0  0.0
+    419 zsh              0.0  0.0
+   2233 zsh              0.0  0.0
+   2234 tee              0.0  0.0
+   3391 zsh              0.0  0.0
+   3404 zsh              0.0  0.0
+---

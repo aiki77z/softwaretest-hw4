@@ -10,7 +10,7 @@ WorldInfo {
 }
 Viewpoint {
   orientation 0.42318727986273574 -0.39994737047792306 -0.8129911604748072 4.355212718489048
-  position 0.5077817376302337 -2.932914220953137 4.309609490446707
+  position 0.4613524998106491 -2.70351616165603 3.948664971515486
 }
 TexturedBackground {
 }
@@ -173,8 +173,8 @@ DEF BLUE_TARGET Pose {
   ]
 }
 Robot {
-  translation -1.05 -1.05 0.0398605
-  rotation 0 0 1 0.785398
+  translation 1.0786284407612825 0.9753695513908793 0.039860489649200546
+  rotation -5.390954426777673e-09 -1.0813602930868739e-08 -0.9999999999999999 -2.2166372352121986
   children [
     DEF BODY Shape {
       appearance PBRAppearance {
@@ -188,7 +188,7 @@ Robot {
     }
     DEF WHEEL1 HingeJoint {
       jointParameters HingeJointParameters {
-        position 0
+        position 145.52638745167246
         axis 0 1 0
         anchor 0.05 0.06 0
       }
@@ -199,7 +199,7 @@ Robot {
       ]
       endPoint Solid {
         translation 0.05 0.06 0
-        rotation 1 0 0 1.5708
+        rotation -0.7867129240375832 -0.4365096650459421 0.43651126843841626 4.474761868607399
         children [
           DEF WHEEL Shape {
             appearance PBRAppearance {
@@ -217,11 +217,13 @@ Robot {
         boundingObject USE WHEEL
         physics Physics {
         }
+        linearVelocity -6.6535408006398264e-15 -3.0494318692779544e-15 -1.7772269118459376e-16
+        angularVelocity 4.419085661722748e-15 -6.509777512678173e-15 -3.2518618061706787e-16
       }
     }
     DEF WHEEL2 HingeJoint {
       jointParameters HingeJointParameters {
-        position 0
+        position 128.6087242598168
         axis 0 1 0
         anchor 0.05 -0.06 0
       }
@@ -232,7 +234,7 @@ Robot {
       ]
       endPoint Solid {
         translation 0.05 -0.06 0
-        rotation 1 0 0 1.5708
+        rotation 0.06955552133308283 0.7053929309320578 -0.7053955219897304 3.002705808858103
         children [
           USE WHEEL
         ]
@@ -240,11 +242,13 @@ Robot {
         boundingObject USE WHEEL
         physics Physics {
         }
+        linearVelocity 2.8048878923708127e-15 -2.851122460984383e-15 -7.955686118348463e-17
+        angularVelocity -5.754888600307892e-16 1.260308374459561e-15 1.7556781931802226e-15
       }
     }
     DEF WHEEL3 HingeJoint {
       jointParameters HingeJointParameters {
-        position 0
+        position 145.5264386070279
         axis 0 1 0
         anchor -0.05 0.06 0
       }
@@ -255,7 +259,7 @@ Robot {
       ]
       endPoint Solid {
         translation -0.05 0.06 0
-        rotation 1 0 0 1.5708
+        rotation -0.7866948487888515 -0.43652595283065726 0.4365275562829599 4.4747395383837265
         children [
           USE WHEEL
         ]
@@ -263,11 +267,13 @@ Robot {
         boundingObject USE WHEEL
         physics Physics {
         }
+        linearVelocity -2.7388279888885726e-15 2.67219254375113e-15 -1.4689735971192813e-17
+        angularVelocity -1.3765380735073924e-15 1.2831642349564679e-15 3.68069565824274e-16
       }
     }
     DEF WHEEL4 HingeJoint {
       jointParameters HingeJointParameters {
-        position 0
+        position 128.60876671457532
         axis 0 1 0
         anchor -0.05 -0.06 0
       }
@@ -278,7 +284,7 @@ Robot {
       ]
       endPoint Solid {
         translation -0.05 -0.06 0
-        rotation 1 0 0 1.5708
+        rotation 0.06954047520078573 0.7053936726633279 -0.705396263723725 3.002735756160399
         children [
           USE WHEEL
         ]
@@ -286,6 +292,8 @@ Robot {
         boundingObject USE WHEEL
         physics Physics {
         }
+        linearVelocity 6.551691199529497e-15 3.214128750889538e-15 1.2247520562282156e-16
+        angularVelocity -2.577425251373262e-15 3.640421419803664e-15 1.0622176642358365e-15
       }
     }
     DEF DS_RIGHT DistanceSensor {
@@ -334,11 +342,9 @@ Robot {
     }
     GPS {
       translation 0 0 0.05
-      name "gps"
     }
     Compass {
       translation 0 0 0.05
-      name "compass"
     }
     Camera {
       translation 0.11 0 0.04
@@ -354,7 +360,6 @@ Robot {
           }
         }
       ]
-      name "camera"
       fieldOfView 1.2
       width 128
       height 96
@@ -367,4 +372,6 @@ Robot {
     mass 1
   }
   controller "four_wheels_collision_avoidance"
+  linearVelocity -5.559193922818483e-15 2.4246757520444054e-15 2.842170943040401e-17
+  angularVelocity 4.066989286777059e-16 1.117368362492716e-15 1.0622912537578901e-15
 }
